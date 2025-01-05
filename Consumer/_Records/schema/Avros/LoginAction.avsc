@@ -1,0 +1,12 @@
+{
+  "type" : "record",
+  "name" : "LoginAction",
+  "namespace" : "Producer.Events",
+  "fields" : [ {
+    "name" : "UserName",
+    "type" : "string"
+  }, {
+    "name" : "LoginTime",
+    "type" : "string"
+  } ]
+}

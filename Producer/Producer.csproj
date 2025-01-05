@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Apache.Avro" Version="1.12.0" />
+		<PackageReference Include="Confluent.SchemaRegistry" Version="2.6.1" />
+       <PackageReference Include="Confluent.SchemaRegistry.Serdes.Avro" Version="2.3.0" />	
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+
+	</ItemGroup>
+
+	<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+		<Exec WorkingDirectory="$(ProjectDir)" Command="powershell -ExecutionPolicy ByPass -File Generate.ps1" />
+		<ItemGroup>
+			<Compile Include="$(ProjectDir)/_Records/**/*$(DefaultLanguageSourceExtension)" Exclude="@(Compile)" />
+		</ItemGroup>
+	</Target>
+
+
+</Project>

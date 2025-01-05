@@ -1,0 +1,7 @@
+@namespace("Producer.Events")
+protocol LoginActionEvent {
+  record LoginAction {
+    string UserName;
+    string LoginTime;
+  }
+}

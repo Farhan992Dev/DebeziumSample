@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.6.1" />
+	  <PackageReference Include="Confluent.SchemaRegistry.Serdes.Avro" Version="2.3.0" />
+  </ItemGroup>
+
+
+	<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+		<Exec WorkingDirectory="$(ProjectDir)" Command="powershell -ExecutionPolicy ByPass -File Generate.ps1" />
+		<ItemGroup>
+			<Compile Include="$(ProjectDir)/_Records/**/*$(DefaultLanguageSourceExtension)" Exclude="@(Compile)" />
+		</ItemGroup>
+	</Target>
+
+
+</Project>
